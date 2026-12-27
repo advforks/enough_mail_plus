@@ -40,31 +40,19 @@ class DiscoverHelper {
     final path =
         '/mail/config-v1.1.xml'
         '?emailaddress=${Uri.encodeQueryComponent(emailAddress)}';
-    var url = 'https://autoconfig.$domain$path';
+    // Only https: the address holds the user's email address, so a failed
+    // request is never repeated over http.
+    final url = 'https://autoconfig.$domain$path';
     if (isLogEnabled) {
       print('Discover: trying $url');
     }
-    var isFromInsecureSource = false;
-    var response = await HttpHelper.httpGet(url, timeout: _timeout);
-    if (_isInvalidAutoConfigResponse(response)) {
-      // try insecure lookup, the result is flagged accordingly:
-      url = 'http://autoconfig.$domain$path';
-      isFromInsecureSource = true;
-      if (isLogEnabled) {
-        print('Discover: trying $url');
-      }
-      response = await HttpHelper.httpGet(url, timeout: _timeout);
-      if (_isInvalidAutoConfigResponse(response)) {
-        return null;
-      }
-    }
+    final response = await HttpHelper.httpGet(url, timeout: _timeout);
     final text = response.text;
-    if (text == null || text.isEmpty) {
+    if (_isInvalidAutoConfigResponse(response) || text == null) {
       return null;
     }
 
-    return parseClientConfig(text)
-      ?..isFromInsecureSource = isFromInsecureSource;
+    return parseClientConfig(text);
   }
 
   static bool _isInvalidAutoConfigResponse(HttpResult response) {

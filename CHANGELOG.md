@@ -1,3 +1,9 @@
+# Unreleased (fork)
+
+- Auto-discovery asks `autoconfig.<domain>` only over https. The request holds
+  the email address, so it is no longer repeated over http when https fails.
+  `ClientConfig.isFromInsecureSource` is removed: no result can come over http.
+
 # v3.0.0
 
 ## ⛓️‍💥 Breaking changes

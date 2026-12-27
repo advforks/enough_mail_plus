@@ -13,14 +13,6 @@ class ClientConfig {
   /// The list of email providers
   List<ConfigEmailProvider>? emailProviders;
 
-  /// `true` when this configuration was retrieved over an unprotected
-  /// connection, e.g. plain `http://autoconfig.<domain>/`.
-  ///
-  /// Such a configuration may have been tampered with and can point to
-  /// servers under the control of an attacker. Applications should show it
-  /// to the user for confirmation before submitting any credentials.
-  bool isFromInsecureSource = false;
-
   /// Checks if the client configuration is not valid
   bool get isNotValid {
     final emailProviders = this.emailProviders;
