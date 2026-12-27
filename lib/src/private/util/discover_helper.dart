@@ -110,28 +110,6 @@ class DiscoverHelper {
     return mxHost.substring(dotIndex + 1);
   }
 
-  /// Automatically discovers mail configuration from Mozilla ISP DB
-  ///
-  /// Compare: https://developer.mozilla.org/en-US/docs/Mozilla/Thunderbird/Autoconfiguration
-  static Future<ClientConfig?> discoverFromIspDb(
-    String? domain, {
-    bool isLogEnabled = false,
-  }) async {
-    //print('Querying ISP DB for $domain');
-    final url = 'https://autoconfig.thunderbird.net/v1.1/$domain';
-    if (isLogEnabled) {
-      print('Discover: trying $url');
-    }
-    final response = await HttpHelper.httpGet(url, timeout: _timeout);
-    //print('got response ${response.statusCode}');
-    if (response.statusCode != 200) {
-      return null;
-    }
-    final text = response.text;
-
-    return text == null || text.isEmpty ? null : parseClientConfig(text);
-  }
-
   /// Discovers settings from the list of [domains]
   static Future<ClientConfig?> discoverFromCommonDomains(
     List<String> domains, {

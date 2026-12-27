@@ -129,21 +129,7 @@ class Discover {
           isLogEnabled: isLogEnabled,
         );
       }
-      //print('querying ISP DB for $mxDomain');
-
-      // [5] auto-discover from Mozilla ISP DB:
-      // https://developer.mozilla.org/en-US/docs/Mozilla/Thunderbird/Autoconfiguration
       final hasMxDomain = mxDomain != null && mxDomain != emailDomain;
-      config ??= await DiscoverHelper.discoverFromIspDb(
-        emailDomain,
-        isLogEnabled: isLogEnabled,
-      );
-      if (hasMxDomain) {
-        config ??= await DiscoverHelper.discoverFromIspDb(
-          mxDomain,
-          isLogEnabled: isLogEnabled,
-        );
-      }
 
       // try to guess incoming and outgoing server names based on the domain
       final domains = hasMxDomain ? [emailDomain, mxDomain] : [emailDomain];

@@ -3,6 +3,8 @@
 - Auto-discovery asks `autoconfig.<domain>` only over https. The request holds
   the email address, so it is no longer repeated over http when https fails.
   `ClientConfig.isFromInsecureSource` is removed: no result can come over http.
+- Auto-discovery no longer asks Mozilla's ISP database
+  (`autoconfig.thunderbird.net`). An app that wants it ships its own copy.
 
 # v3.0.0
 
